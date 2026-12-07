@@ -1,0 +1,420 @@
+/* ============================================================
+   БАЗОВЫЕ СТИЛИ И СБРОС
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  /* Учитываем «чёлки» и системные панели */
+  height: -webkit-fill-available;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+
+  /* Флекс-центрирование по вертикали и горизонтали */
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100dvh; /* современный вариант */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vh, 20px);
+
+  /* Отступы с учётом safe-area (вырезы, скругления) */
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  background:
+    radial-gradient(circle at 20% 10%, #3a1c71 0%, transparent 55%),
+    radial-gradient(circle at 80% 90%, #d76d77 0%, transparent 50%),
+    linear-gradient(160deg, #1a1a2e 0%, #16213e 55%, #0f3460 100%);
+  background-attachment: fixed;
+}
+
+/* ============================================================
+   ГЛАВНОЕ ОКНО (КАРТОЧКА)
+   ============================================================ */
+#mainWindow {
+  /* Адаптивная ширина: от 100% до 420px */
+  width: 100%;
+  max-width: 420px;
+
+  /* Высота тянется по контенту, но не более вьюпорта */
+  max-height: calc(100dvh - 32px);
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: clamp(20px, 4vw, 28px);
+  padding: clamp(14px, 3.5vw, 20px);
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.5vh, 18px);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  animation: fadeUp 0.5s ease both;
+}
+
+/* ---------- Картинка / визуальная зона ---------- */
+#picture {
+  width: 100%;
+
+  /*
+    Квадрат, но ограниченный по высоте:
+    - не выше 45vh (чтобы на маленьких экранах влез текст и кнопка)
+    - не выше 300px
+  */
+  aspect-ratio: 1 / 1;
+  max-height: min(45vh, 300px);
+
+  border-radius: clamp(16px, 4vw, 22px);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(123, 47, 247, 0.55), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(241, 7, 163, 0.45), transparent 60%),
+    linear-gradient(135deg, #2a1a4a, #1a1a2e);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+  animation: floaty 6s ease-in-out infinite;
+}
+
+/* ---------- Текстовый блок ---------- */
+#body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 16px);
+}
+
+#body_text {
+  font-size: clamp(14px, 4vw, 17px);
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+
+  /* Минимальная высота в «строчках», чтобы карточка не прыгала */
+  min-height: 3em;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease;
+}
+
+/* ---------- Кнопка ---------- */
+#bodyButton {
+  padding: clamp(12px, 3vw, 16px) 20px;
+  border-radius: clamp(12px, 3vw, 16px);
+
+  background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(15px, 4vw, 17px);
+  letter-spacing: 0.3px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+
+  /* Минимальная высота для пальца (44px — рекомендация Apple) */
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 8px 24px rgba(123, 47, 247, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* На устройствах с «настоящим» hover (не тач) */
+@media (hover: hover) and (pointer: fine) {
+  #bodyButton:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 30px rgba(123, 47, 247, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    filter: brightness(1.08);
+  }
+}
+
+#bodyButton:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 4px 14px rgba(123, 47, 247, 0.4);
+  animation: none;
+}
+
+/* ---------- Копирайт ---------- */
+#copyright {
+  text-align: center;
+  font-size: clamp(10px, 2.8vw, 12px);
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   ОКНО С ПРЕДСКАЗАНИЕМ (модальное)
+   ============================================================ */
+#persistove_window {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.25s ease;
+  overflow-y: auto;
+}
+
+/* Классы, которые включает JS */
+#persistove_window.active,
+#persistove_window.show,
+#persistove_window[style*="display: flex"] {
+  display: flex;
+}
+
+#predskozanie {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+
+  padding: clamp(28px, 7vw, 40px) clamp(20px, 5vw, 28px) clamp(36px, 8vw, 48px);
+  border-radius: clamp(20px, 4vw, 26px);
+
+  background: linear-gradient(160deg, #2a1a4a 0%, #1a1a2e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  font-size: clamp(16px, 4.5vw, 21px);
+  line-height: 1.55;
+  text-align: center;
+  color: #fff;
+
+  animation: popIn 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+}
+
+#predskozanie::after {
+  content: "Предсказание на сегодня";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(10px, 2.5vw, 16px);
+  font-size: clamp(10px, 2.8vw, 12px);
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+/* ============================================================
+   РЕКЛАМНЫЙ БЛОК
+   ============================================================ */
+#adv_block_flex {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#adv_block {
+  width: 100%;
+  min-height: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ============================================================
+   АНИМАЦИИ
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(123, 47, 247, 0.45),
+                          inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+  50%      { box-shadow: 0 8px 32px rgba(241, 7, 163, 0.55),
+                          inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* Уважение к системной настройке «уменьшить анимации» */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   АДАПТИВ: НИЗКИЕ ЭКРАНЫ (альбомная ориентация / маленькая высота)
+   ============================================================ */
+@media (max-height: 560px) and (orientation: landscape) {
+  body {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  #mainWindow {
+    flex-direction: row;
+    align-items: stretch;
+    max-width: 720px;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  #picture {
+    width: 40%;
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    flex-shrink: 0;
+  }
+
+  #body {
+    flex: 1;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #body_text { min-height: auto; }
+  #copyright { display: none; }
+}
+
+/* ============================================================
+   АДАПТИВ: ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (узкие телефоны ≤ 340px)
+   ============================================================ */
+@media (max-width: 340px) {
+  body {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  #mainWindow {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  #picture {
+    max-height: 38vh;
+    border-radius: 14px;
+  }
+
+  #bodyButton {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  #predskozanie {
+    padding: 24px 16px 36px;
+    font-size: 15px;
+  }
+}
+
+/* ============================================================
+   АДАПТИВ: ПЛАНШЕТЫ И ШИРОКИЕ ЭКРАНЫ (≥ 600px)
+   ============================================================ */
+@media (min-width: 600px) {
+  #mainWindow,
+  #adv_block_flex,
+  #predskozanie {
+    max-width: 480px;
+  }
+
+  #picture {
+    max-height: 360px;
+  }
+}
+
+/* ============================================================
+   АДАПТИВ: ДЕСКТОП (≥ 900px)
+   ============================================================ */
+@media (min-width: 900px) {
+  #mainWindow,
+  #adv_block_flex,
+  #predskozanie {
+    max-width: 520px;
+  }
+
+  #picture {
+    max-height: 400px;
+  }
+
+  body {
+    gap: 24px;
+  }
+}
+
+/* ============================================================
+   ТАЧ-УСТРОЙСТВА: увеличиваем минимальную зону нажатия
+   ============================================================ */
+@media (pointer: coarse) {
+  #bodyButton {
+    min-height: 48px;
+  }
+}
