@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иконка 512×512 — Предсказания (без обрезки)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0a0a14;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0.85;
+    text-align: center;
+  }
+
+  /*
+    Обёртка НЕ обрезает углы:
+    - нет border-radius с overflow: hidden
+    - тень только «снаружи» через box-shadow на самой обёртке
+  */
+  .icon-wrap {
+    width: 512px;
+    height: 512px;
+    max-width: 90vw;
+    max-height: 90vw;
+    box-shadow:
+      0 30px 80px rgba(123, 47, 247, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .icon-wrap svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+    box-shadow: 0 8px 24px rgba(123, 47, 247, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 30px rgba(123, 47, 247, 0.6);
+  }
+
+  button:active { transform: translateY(0) scale(0.97); }
+
+  button.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+  }
+
+  button.secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+
+  .hint {
+    font-size: 13px;
+    opacity: 0.5;
+    text-align: center;
+    max-width: 480px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Иконка приложения · 512×512</h1>
+
+  <!-- ================== ИКОНКА ================== -->
+  <div class="icon-wrap" id="iconWrap">
+    <svg id="iconSvg"
+         xmlns="http://www.w3.org/2000/svg"
+         width="512" height="512"
+         viewBox="0 0 512 512">
+
+      <defs>
+        <!-- Фон — полноценный квадрат, без скругления -->
+        <radialGradient id="bg" cx="30%" cy="25%" r="90%">
+          <stop offset="0%"   stop-color="#3a1c71"/>
+          <stop offset="55%"  stop-color="#1a1a2e"/>
+          <stop offset="100%" stop-color="#0b0b1a"/>
+        </radialGradient>
+
+        <radialGradient id="ball" cx="35%" cy="30%" r="75%">
+          <stop offset="0%"   stop-color="#c9b6ff"/>
+          <stop offset="35%"  stop-color="#7b2ff7"/>
+          <stop offset="75%"  stop-color="#3a1c71"/>
+          <stop offset="100%" stop-color="#170c33"/>
+        </radialGradient>
+
+        <radialGradient id="glare" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="moon" cx="40%" cy="35%" r="70%">
+          <stop offset="0%"   stop-color="#fff8c4"/>
+          <stop offset="100%" stop-color="#f107a3"/>
+        </radialGradient>
+
+        <!-- Уменьшенное свечение, чтобы не задевало края холста -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+      </defs>
+
+      <!-- Фон: полный квадрат 512×512, ничего не обрезается -->
+      <rect width="512" height="512" fill="url(#bg)"/>
+
+      <!-- Звёзды — с комфортными отступами от краёв -->
+      <g fill="#ffffff" opacity="0.85">
+        <circle cx="85"  cy="120" r="3"/>
+        <circle cx="425" cy="105" r="2.5"/>
+        <circle cx="95"  cy="375" r="2.5"/>
+        <circle cx="415" cy="395" r="3"/>
+        <circle cx="70"  cy="245" r="2"/>
+        <circle cx="440" cy="255" r="2"/>
+        <circle cx="155" cy="75"  r="2"/>
+        <circle cx="380" cy="65"  r="2"/>
+        <circle cx="130" cy="445" r="2"/>
+        <circle cx="390" cy="455" r="2"/>
+        <circle cx="256" cy="55"  r="1.8"/>
+        <circle cx="256" cy="465" r="1.8"/>
+      </g>
+
+      <!-- Тень под подставкой -->
+      <ellipse cx="256" cy="452" rx="135" ry="16"
+               fill="#000000" opacity="0.55" filter="url(#soft)"/>
+
+      <!-- Подставка -->
+      <path d="M 158 400
+               Q 256 440 354 400
+               L 362 418
+               Q 256 458 150 418 Z"
+            fill="#2a1a4a" stroke="#7b2ff7"
+            stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 182 392
+               Q 256 424 330 392
+               L 336 400
+               Q 256 434 176 400 Z"
+            fill="#3a1c71"/>
+
+      <!-- Хрустальный шар -->
+      <circle cx="256" cy="250" r="140"
+              fill="url(#ball)" stroke="#7b2ff7" stroke-width="6"
+              filter="url(#glow)"/>
+
+      <!-- Луна внутри -->
+      <g filter="url(#glow)">
+        <circle cx="256" cy="245" r="58" fill="url(#moon)"/>
+        <circle cx="234" cy="228" r="54" fill="url(#ball)"/>
+      </g>
+
+      <!-- Мелкие звёзды внутри шара -->
+      <g fill="#ffffff" opacity="0.9">
+        <circle cx="205" cy="295" r="3"/>
+        <circle cx="315" cy="285" r="2.5"/>
+        <circle cx="290" cy="325" r="2"/>
+        <circle cx="220" cy="200" r="2"/>
+        <circle cx="305" cy="205" r="2.5"/>
+      </g>
+
+      <!-- Блики -->
+      <ellipse cx="210" cy="195" rx="50" ry="36"
+               fill="url(#glare)" opacity="0.75"
+               transform="rotate(-25 210 195)"/>
+      <circle cx="202" cy="188" r="13" fill="#ffffff" opacity="0.95"/>
+
+      <!-- Внешнее кольцо-свечение по краю шара -->
+      <circle cx="256" cy="250" r="140"
+              fill="none" stroke="#f107a3" stroke-width="3" opacity="0.55"/>
+    </svg>
+  </div>
+  <!-- ================== /ИКОНКА ================== -->
+
+  <div class="actions">
+    <button id="btnPng">Скачать PNG 512×512</button>
+    <button id="btnSvg" class="secondary">Скачать SVG</button>
+  </div>
+
+  <p class="hint">
+    Все элементы (шар, подставка, звёзды, блики) полностью внутри холста —
+    ничего не обрезается по краям. Фон — ровный квадрат 512×512 без скруглений:
+    магазины приложений (Google Play, App Store, VK) сами добавят нужное скругление.
+  </p>
+
+<script>
+  /* ---------- Скачивание PNG 512×512 ---------- */
+  document.getElementById('btnPng').addEventListener('click', () => {
+    const svg = document.getElementById('iconSvg');
+    const svgString = new XMLSerializer().serializeToString(svg);
+    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 512, 512);
+
+      canvas.toBlob((blob) => {
+        const pngUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'predskazania-icon-512.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(pngUrl);
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    };
+    img.src = url;
+  });
+
+  /* ---------- Скачивание SVG ---------- */
+  document.getElementById('btnSvg').addEventListener('click', () => {
+    const svg = document.getElementById('iconSvg');
+    const svgString = new XMLSerializer().serializeToString(svg);
+    const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'predskazania-icon-512.svg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>
+
+</body>
+</html>

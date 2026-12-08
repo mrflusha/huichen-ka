@@ -1,3 +1,5 @@
+show_baner()
+
 values = async () =>{
 	let values = await get_values()
 	return values
@@ -25,6 +27,7 @@ startApp = async () => {
 document.getElementById('bodyButton').innerText = randomText
 
 document.getElementById('bodyButton').onclick = async () => {
+	show_fullscreen_ad()
 
 	let selfText = predictions[Math.floor(Math.random() * predictions.length)];
 	timeNow = await getServerTime();

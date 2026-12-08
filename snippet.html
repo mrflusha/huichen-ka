@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OG-сниппет 1120×630 — Предсказания</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0a0a14;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 18px;
+    font-weight: 600;
+    opacity: 0.75;
+    text-align: center;
+  }
+
+  .preview {
+    width: 100%;
+    max-width: 1120px;
+    background: #000;
+    box-shadow:
+      0 30px 80px rgba(123, 47, 247, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .preview svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #7b2ff7 0%, #f107a3 100%);
+    box-shadow: 0 8px 24px rgba(123, 47, 247, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 30px rgba(123, 47, 247, 0.6);
+  }
+
+  button:active { transform: translateY(0) scale(0.97); }
+
+  button.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+  }
+
+  button.secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+
+  .hint {
+    font-size: 13px;
+    opacity: 0.5;
+    text-align: center;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+  <h1>OG-сниппет · 1120 × 630</h1>
+
+  <!-- ================== БАННЕР ================== -->
+  <div class="preview">
+    <svg id="bannerSvg"
+         xmlns="http://www.w3.org/2000/svg"
+         width="1120" height="630"
+         viewBox="0 0 1120 630">
+
+      <defs>
+        <!-- Фон -->
+        <radialGradient id="bg" cx="20%" cy="10%" r="95%">
+          <stop offset="0%"   stop-color="#3a1c71"/>
+          <stop offset="55%"  stop-color="#1a1a2e"/>
+          <stop offset="100%" stop-color="#0b0b1a"/>
+        </radialGradient>
+
+        <!-- Хрустальный шар -->
+        <radialGradient id="ball" cx="35%" cy="30%" r="75%">
+          <stop offset="0%"   stop-color="#c9b6ff"/>
+          <stop offset="35%"  stop-color="#7b2ff7"/>
+          <stop offset="75%"  stop-color="#3a1c71"/>
+          <stop offset="100%" stop-color="#170c33"/>
+        </radialGradient>
+
+        <!-- Луна внутри -->
+        <radialGradient id="moon" cx="40%" cy="35%" r="70%">
+          <stop offset="0%"   stop-color="#fff8c4"/>
+          <stop offset="100%" stop-color="#f107a3"/>
+        </radialGradient>
+
+        <!-- Блик -->
+        <radialGradient id="glare" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Градиент для кнопки-макета -->
+        <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%"   stop-color="#7b2ff7"/>
+          <stop offset="100%" stop-color="#f107a3"/>
+        </linearGradient>
+
+        <!-- Свечение шара -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="8" result="b"/>
+          <feMerge>
+            <feMergeNode in="b"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <!-- Мягкая тень / размытие -->
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="5"/>
+        </filter>
+
+        <!-- Очень мягкая аура вокруг шара -->
+        <filter id="aura" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="40"/>
+        </filter>
+      </defs>
+
+      <!-- ============ ФОН ============ -->
+      <rect width="1120" height="630" fill="url(#bg)"/>
+
+      <!-- Нежные световые пятна на фоне -->
+      <circle cx="200" cy="100" r="220" fill="#7b2ff7" opacity="0.10" filter="url(#aura)"/>
+      <circle cx="950" cy="560" r="240" fill="#f107a3" opacity="0.10" filter="url(#aura)"/>
+
+      <!-- ============ ЗВЁЗДЫ ============ -->
+      <g fill="#ffffff">
+        <!-- Левый верх -->
+        <circle cx="60"  cy="80"  r="2.5" opacity="0.85"/>
+        <circle cx="140" cy="45"  r="1.8" opacity="0.6"/>
+        <circle cx="230" cy="110" r="2"   opacity="0.7"/>
+        <circle cx="320" cy="60"  r="2.5" opacity="0.85"/>
+        <circle cx="420" cy="95"  r="1.6" opacity="0.5"/>
+        <circle cx="520" cy="45"  r="2.2" opacity="0.75"/>
+        <circle cx="615" cy="105" r="1.8" opacity="0.6"/>
+        <!-- Правый верх -->
+        <circle cx="710" cy="55"  r="2"   opacity="0.7"/>
+        <circle cx="830" cy="40"  r="2.5" opacity="0.85"/>
+        <circle cx="960" cy="80"  r="2"   opacity="0.7"/>
+        <circle cx="1060" cy="45" r="2.5" opacity="0.85"/>
+        <circle cx="1095" cy="130" r="1.8" opacity="0.6"/>
+        <!-- Низ -->
+        <circle cx="70"  cy="540" r="2"   opacity="0.7"/>
+        <circle cx="160" cy="580" r="2.5" opacity="0.85"/>
+        <circle cx="280" cy="560" r="1.8" opacity="0.6"/>
+        <circle cx="390" cy="595" r="2.2" opacity="0.75"/>
+        <circle cx="500" cy="560" r="1.8" opacity="0.6"/>
+        <circle cx="1080" cy="560" r="2.5" opacity="0.85"/>
+        <circle cx="1050" cy="590" r="1.8" opacity="0.6"/>
+        <circle cx="980" cy="150" r="1.6" opacity="0.5"/>
+        <circle cx="760" cy="580" r="2"   opacity="0.7"/>
+        <circle cx="690" cy="150" r="1.8" opacity="0.55"/>
+      </g>
+
+      <!-- ============ ХРУСТАЛЬНЫЙ ШАР (справа) ============ -->
+      <g transform="translate(850, 280)">
+
+        <!-- Тень под подставкой -->
+        <ellipse cx="0" cy="215" rx="175" ry="18"
+                 fill="#000000" opacity="0.55" filter="url(#soft)"/>
+
+        <!-- Подставка (нижняя часть) -->
+        <path d="M -110 175
+                 Q 0 215 110 175
+                 L 118 195
+                 Q 0 240 -118 195 Z"
+              fill="#2a1a4a" stroke="#7b2ff7"
+              stroke-width="4" stroke-linejoin="round"/>
+        <!-- Подставка (верхняя часть) -->
+        <path d="M -85 165
+                 Q 0 200 85 165
+                 L 91 175
+                 Q 0 215 -91 175 Z"
+              fill="#3a1c71"/>
+
+        <!-- Сам шар -->
+        <circle cx="0" cy="-30" r="165"
+                fill="url(#ball)" stroke="#7b2ff7" stroke-width="5"
+                filter="url(#glow)"/>
+
+        <!-- Луна (полумесяц) -->
+        <g filter="url(#glow)">
+          <circle cx="0" cy="-30" r="70" fill="url(#moon)"/>
+          <circle cx="-26" cy="-52" r="66" fill="url(#ball)"/>
+        </g>
+
+        <!-- Мелкие звёзды внутри шара -->
+        <g fill="#ffffff" opacity="0.9">
+          <circle cx="-60"  cy="30"  r="3"/>
+          <circle cx="70"   cy="10"  r="2.5"/>
+          <circle cx="40"   cy="55"  r="2"/>
+          <circle cx="-45"  cy="-95" r="2"/>
+          <circle cx="55"   cy="-95" r="2.5"/>
+          <circle cx="105"  cy="-40" r="2"/>
+          <circle cx="-105" cy="-35" r="2.2"/>
+        </g>
+
+        <!-- Большой блик -->
+        <ellipse cx="-55" cy="-90" rx="58" ry="42"
+                 fill="url(#glare)" opacity="0.75"
+                 transform="rotate(-25 -55 -90)"/>
+
+        <!-- Маленький блик-точка -->
+        <circle cx="-65" cy="-95" r="15" fill="#ffffff" opacity="0.95"/>
+
+        <!-- Внешний акцентный контур -->
+        <circle cx="0" cy="-30" r="165"
+                fill="none" stroke="#f107a3" stroke-width="2.5" opacity="0.55"/>
+      </g>
+
+      <!-- ============ ТЕКСТ СЛЕВА ============ -->
+
+      <!-- Chip / бейдж -->
+      <rect x="80" y="130" width="300" height="42" rx="21"
+            fill="rgba(241, 7, 163, 0.14)"
+            stroke="rgba(241, 7, 163, 0.45)"
+            stroke-width="1.2"/>
+      <text x="230" y="157"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="15" font-weight="700"
+            fill="#f107a3" letter-spacing="2.5"
+            text-anchor="middle">МИНИ-ПРИЛОЖЕНИЕ VK</text>
+
+      <!-- Заголовок -->
+      <text x="80" y="290"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="76" font-weight="800"
+            fill="#ffffff" letter-spacing="-1">Что тебя ждёт</text>
+      <text x="80" y="380"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="76" font-weight="800"
+            fill="url(#btnGrad)" letter-spacing="-1">сегодня?</text>
+
+      <!-- Подзаголовок -->
+      <text x="80" y="440"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="24" font-weight="500"
+            fill="#ffffff" opacity="0.75">
+        Нажми на кнопку — и день откроет свой секрет
+      </text>
+
+      <!-- Макет кнопки -->
+      <rect x="80" y="475" width="300" height="76" rx="20"
+            fill="url(#btnGrad)"/>
+      <text x="230" y="524"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="24" font-weight="700"
+            fill="#ffffff" letter-spacing="0.5"
+            text-anchor="middle">Предсказать</text>
+
+      <!-- ============ Мелкий декор: точка-акцент у текста ============ -->
+      <circle cx="800" cy="530" r="4" fill="#f107a3" opacity="0.9"/>
+      <circle cx="1020" cy="105" r="3" fill="#f107a3" opacity="0.8"/>
+      <circle cx="780" cy="95"  r="2.5" fill="#7b2ff7" opacity="0.8"/>
+
+    </svg>
+  </div>
+  <!-- ================== /БАННЕР ================== -->
+
+  <div class="actions">
+    <button id="btnPng">Скачать PNG 1120×630</button>
+    <button id="btnSvg" class="secondary">Скачать SVG</button>
+  </div>
+
+  <p class="hint">
+    Готовый OG-баннер для соцсетей / превью приложения.
+    Для VK Mini Apps, Telegram, Open Graph — 1120×630 идеально подходит
+    под горизонтальные превью. Все элементы внутри холста, ничего не обрезается.
+  </p>
+
+<script>
+  /* ---------- Скачивание PNG 1120×630 ---------- */
+  document.getElementById('btnPng').addEventListener('click', () => {
+    const svg = document.getElementById('bannerSvg');
+    const svgString = new XMLSerializer().serializeToString(svg);
+    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1120;
+      canvas.height = 630;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 1120, 630);
+
+      canvas.toBlob((blob) => {
+        const pngUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'predskazania-snippet-1120x630.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(pngUrl);
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    };
+    img.src = url;
+  });
+
+  /* ---------- Скачивание SVG ---------- */
+  document.getElementById('btnSvg').addEventListener('click', () => {
+    const svg = document.getElementById('bannerSvg');
+    const svgString = new XMLSerializer().serializeToString(svg);
+    const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'predskazania-snippet-1120x630.svg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+</script>
+
+</body>
+</html>
