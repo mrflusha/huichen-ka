@@ -10,9 +10,9 @@ startApp = async () => {
 	value = getFromVk[1]
 	date = getFromVk[0]
 	console.log(date)
-	expirince = hasOneDayPassed()
+	expirince = hasOneDayPassed(date)
 	console.log(date ,"HERE", value)
-	if(!expirince || value === ""){
+	if(expirince || value === ""){
 		document.getElementById("mainWindow").style.display = "flex";
 	}else{
 		document.getElementById("mainWindow").style.display = "none";
