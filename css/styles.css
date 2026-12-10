@@ -93,10 +93,7 @@ body {
   max-height: min(45vh, 300px);
 
   border-radius: clamp(16px, 4vw, 22px);
-  background:
-    radial-gradient(circle at 30% 30%, rgba(123, 47, 247, 0.55), transparent 60%),
-    radial-gradient(circle at 70% 70%, rgba(241, 7, 163, 0.45), transparent 60%),
-    linear-gradient(135deg, #2a1a4a, #1a1a2e);
+  background: no-repeat center/80% url("../img/image1.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -130,6 +127,8 @@ body {
   align-items: center;
   justify-content: center;
   transition: opacity 0.25s ease;
+
+
 }
 
 /* ---------- Кнопка ---------- */
@@ -334,6 +333,7 @@ body {
     aspect-ratio: 1 / 1;
     max-height: none;
     flex-shrink: 0;
+    background: no-repeat center/80% url("../img/image.png");
   }
 
   #body {
