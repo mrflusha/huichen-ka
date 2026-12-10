@@ -12,7 +12,7 @@ startApp = async () => {
 	console.log(date)
 	expirince = hasOneDayPassed()
 	console.log(date ,"HERE", value)
-	if(expirince || value === ""){
+	if(!expirince || value === ""){
 		document.getElementById("mainWindow").style.display = "flex";
 	}else{
 		document.getElementById("mainWindow").style.display = "none";
